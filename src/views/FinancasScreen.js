@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput, Modal } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, Modal, KeyboardAvoidingView, Platform } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import AnimatedScreen from '../components/AnimatedScreen';
 import Cabecalho from '../components/Cabecalho';
@@ -140,40 +140,44 @@ export default function FinancasScreen() {
 
         {/* MODAIS */}
         <Modal visible={modalImportar} animationType="slide" transparent>
-          <View style={styles.modalBg}>
-            <View style={[styles.modalCard, { backgroundColor: colors.bgCard }]}>
-              <Text style={[styles.modalTitulo, { color: colors.textPrimary }]}>Importar Extrato (.OFX ou .CSV)</Text>
-              <TouchableOpacity style={[styles.btnFilePicker, { borderColor: colors.financas, backgroundColor: colors.financasBg }]} onPress={escolherArquivo}>
-                <FontAwesome name="folder-open-o" size={24} color={colors.financas} />
-                <Text style={[styles.btnFilePickerTexto, { color: colors.financas }]}>Selecionar Arquivo do Celular</Text>
-              </TouchableOpacity>
-              <Text style={{ textAlign: 'center', color: colors.textSecondary, marginVertical: 10 }}>— OU COLE O TEXTO ABAIXO —</Text>
-              <TextInput style={[styles.textArea, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Cole o conteúdo OFX ou CSV aqui..." multiline value={textoExtrato} onChangeText={setTextoExtrato} placeholderTextColor={colors.textSecondary} />
-              <TouchableOpacity style={[styles.button, { backgroundColor: colors.financas }]} onPress={processarTextoColado}><Text style={styles.buttonText}>Processar Texto</Text></TouchableOpacity>
-              <TouchableOpacity style={[styles.button, { backgroundColor: '#64748B', marginTop: 10 }]} onPress={() => setModalImportar(false)}><Text style={styles.buttonText}>Cancelar</Text></TouchableOpacity>
-            </View>
-          </View>
+          <KeyboardAvoidingView style={styles.modalBg} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+            <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }} keyboardShouldPersistTaps="handled">
+              <View style={[styles.modalCard, { backgroundColor: colors.bgCard }]}>
+                <Text style={[styles.modalTitulo, { color: colors.textPrimary }]}>Importar Extrato (.OFX ou .CSV)</Text>
+                <TouchableOpacity style={[styles.btnFilePicker, { borderColor: colors.financas, backgroundColor: colors.financasBg }]} onPress={escolherArquivo}>
+                  <FontAwesome name="folder-open-o" size={24} color={colors.financas} />
+                  <Text style={[styles.btnFilePickerTexto, { color: colors.financas }]}>Selecionar Arquivo do Celular</Text>
+                </TouchableOpacity>
+                <Text style={{ textAlign: 'center', color: colors.textSecondary, marginVertical: 10 }}>— OU COLE O TEXTO ABAIXO —</Text>
+                <TextInput style={[styles.textArea, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Cole o conteúdo OFX ou CSV aqui..." multiline value={textoExtrato} onChangeText={setTextoExtrato} placeholderTextColor={colors.textSecondary} />
+                <TouchableOpacity style={[styles.button, { backgroundColor: colors.financas }]} onPress={processarTextoColado}><Text style={styles.buttonText}>Processar Texto</Text></TouchableOpacity>
+                <TouchableOpacity style={[styles.button, { backgroundColor: '#64748B', marginTop: 10 }]} onPress={() => setModalImportar(false)}><Text style={styles.buttonText}>Cancelar</Text></TouchableOpacity>
+              </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
         </Modal>
 
         <Modal visible={modalManual} animationType="slide" transparent>
-          <View style={styles.modalBg}>
-            <View style={[styles.modalCard, { backgroundColor: colors.bgCard }]}>
-              <Text style={[styles.modalTitulo, { color: colors.textPrimary }]}>Novo Lançamento Manual</Text>
-              <TextInput style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Descrição" value={fDesc} onChangeText={setFDesc} placeholderTextColor={colors.textSecondary} />
-              <TextInput style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Valor (R$)" keyboardType="numeric" value={fValor} onChangeText={setFValor} placeholderTextColor={colors.textSecondary} />
-              <View style={{ flexDirection: 'row', gap: 10, marginBottom: 15 }}>
-                <TouchableOpacity style={[styles.tipoBtn, fTipo === 'RECEITA' && { backgroundColor: colors.success, borderColor: colors.success }]} onPress={() => setFTipo('RECEITA')}>
-                  <Text style={[styles.tipoBtnTexto, fTipo === 'RECEITA' && { color: '#fff' }]}>Receita</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={[styles.tipoBtn, fTipo === 'DESPESA' && { backgroundColor: colors.danger, borderColor: colors.danger }]} onPress={() => setFTipo('DESPESA')}>
-                  <Text style={[styles.tipoBtnTexto, fTipo === 'DESPESA' && { color: '#fff' }]}>Despesa</Text>
-                </TouchableOpacity>
+          <KeyboardAvoidingView style={styles.modalBg} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+            <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }} keyboardShouldPersistTaps="handled">
+              <View style={[styles.modalCard, { backgroundColor: colors.bgCard }]}>
+                <Text style={[styles.modalTitulo, { color: colors.textPrimary }]}>Novo Lançamento Manual</Text>
+                <TextInput style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Descrição" value={fDesc} onChangeText={setFDesc} placeholderTextColor={colors.textSecondary} />
+                <TextInput style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Valor (R$)" keyboardType="numeric" value={fValor} onChangeText={setFValor} placeholderTextColor={colors.textSecondary} />
+                <View style={{ flexDirection: 'row', gap: 10, marginBottom: 15 }}>
+                  <TouchableOpacity style={[styles.tipoBtn, fTipo === 'RECEITA' && { backgroundColor: colors.success, borderColor: colors.success }]} onPress={() => setFTipo('RECEITA')}>
+                    <Text style={[styles.tipoBtnTexto, fTipo === 'RECEITA' && { color: '#fff' }]}>Receita</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={[styles.tipoBtn, fTipo === 'DESPESA' && { backgroundColor: colors.danger, borderColor: colors.danger }]} onPress={() => setFTipo('DESPESA')}>
+                    <Text style={[styles.tipoBtnTexto, fTipo === 'DESPESA' && { color: '#fff' }]}>Despesa</Text>
+                  </TouchableOpacity>
+                </View>
+                <TextInput style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Categoria" value={fCategoria} onChangeText={setFCategoria} placeholderTextColor={colors.textSecondary} />
+                <TouchableOpacity style={[styles.button, { backgroundColor: colors.financas }]} onPress={adicionarManual}><Text style={styles.buttonText}>Salvar Lançamento</Text></TouchableOpacity>
+                <TouchableOpacity style={[styles.button, { backgroundColor: '#64748B', marginTop: 10 }]} onPress={() => setModalManual(false)}><Text style={styles.buttonText}>Cancelar</Text></TouchableOpacity>
               </View>
-              <TextInput style={[styles.input, { backgroundColor: colors.inputBg, borderColor: colors.borderColor, color: colors.textPrimary }]} placeholder="Categoria" value={fCategoria} onChangeText={setFCategoria} placeholderTextColor={colors.textSecondary} />
-              <TouchableOpacity style={[styles.button, { backgroundColor: colors.financas }]} onPress={adicionarManual}><Text style={styles.buttonText}>Salvar Lançamento</Text></TouchableOpacity>
-              <TouchableOpacity style={[styles.button, { backgroundColor: '#64748B', marginTop: 10 }]} onPress={() => setModalManual(false)}><Text style={styles.buttonText}>Cancelar</Text></TouchableOpacity>
-            </View>
-          </View>
+            </ScrollView>
+          </KeyboardAvoidingView>
         </Modal>
       </View>
     </AnimatedScreen>

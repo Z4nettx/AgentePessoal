@@ -8,14 +8,18 @@ export function useLoginController(navigation) {
   const [senha, setSenha] = useState('');
   const { login } = useAuth();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (!email || !senha) return Alert.alert('Erro', 'Preencha e-mail e senha.');
-    const user = UsuarioModel.autenticar(email, senha);
-    if (user) {
-      login(user);
-      navigation.replace('Dashboard');
-    } else {
-      Alert.alert('Erro', 'Credenciais inválidas.');
+    try {
+      const user = await UsuarioModel.autenticar(email, senha);
+      if (user) {
+        login(user);
+        navigation.replace('Dashboard');
+      } else {
+        Alert.alert('Erro', 'Credenciais inválidas.');
+      }
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível efetuar o login.');
     }
   };
 

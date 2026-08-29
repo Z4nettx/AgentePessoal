@@ -18,6 +18,10 @@ export function AuthProvider({ children }) {
           setUsuarioLogado(user);
           return true;
         }
+        // Sessão salva aponta para um usuário que não existe mais (ex: dado
+        // de teste antigo) — limpa para não ficar preso tentando restaurar
+        // uma sessão inválida em todo próximo início do app.
+        ConfiguracaoModel.limparSessao();
       }
       return false;
     } finally {

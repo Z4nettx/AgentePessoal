@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import AnimatedScreen from '../components/AnimatedScreen';
 import Cabecalho from '../components/Cabecalho';
@@ -19,6 +19,7 @@ export default function TreinosScreen() {
 
   return (
     <AnimatedScreen keyId="treinos">
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <View style={[styles.containerMain, { backgroundColor: colors.bgMain }]}>
         <Cabecalho titulo="Treinos" cor={colors.treinos} />
 
@@ -124,6 +125,7 @@ export default function TreinosScreen() {
           </TouchableOpacity>
         </ScrollView>
       </View>
+      </KeyboardAvoidingView>
     </AnimatedScreen>
   );
 }

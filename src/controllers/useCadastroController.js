@@ -8,11 +8,11 @@ export function useCadastroController(navigation) {
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
 
-  const handleCadastro = () => {
+  const handleCadastro = async () => {
     if (!nome || !email || !senha) return Alert.alert('Erro', 'Preencha todos os campos.');
     if (senha !== confirmarSenha) return Alert.alert('Erro', 'As senhas não coincidem.');
     try {
-      UsuarioModel.criar({ nome, email, senha });
+      await UsuarioModel.criar({ nome, email, senha });
       Alert.alert('Sucesso', 'Cadastro efetuado! Faça seu login.');
       navigation.navigate('Login');
     } catch (error) {
